@@ -22,16 +22,39 @@
 
 //-------- change 1 ------------
 
-import React from "react";
+// import React from "react";
 
-export default function Task({title, onSelect, isSelected}) {
-    return(
-        <div
-            className={`task ${isSelected ? "selected" : ""}`}
-            data-testid={title}
-            onClick={onSelect}
-        >
-            {title}
-        </div>
-    );
+// export default function Task({title, onSelect, isSelected}) {
+//     return(
+//         <div
+//             className={`task ${isSelected ? "selected" : ""}`}
+//             data-testid={title}
+//             onClick={onSelect}
+//         >
+//             {title}
+//         </div>
+//     );
+// }
+
+//-------- change 2 -- 09 Sept 2025 ----------
+//Class componenet implementation with theme setting
+
+import React, {Component} from "react";
+
+class Task extends Component {
+    render() {
+        const {title, onSelect, isSelected} = this.props;
+
+        return (
+            <div
+                className={`task ${isSelected ? "selcted" : ""}`}
+                data-testid={title}
+                onClick={onSelect}
+            >
+                {title}
+            </div>
+        );
+    }
 }
+
+export default Task;

@@ -102,7 +102,7 @@ test.describe('Kanban Board', () => {
 
     const task = page.getByText('task 1');
     await task.click();
-    await page.getByRole('button', {name: /Move-Forward/i }).click();
+    await page.getByRole('button', {name: /Move-forward/i }).click();
 
     await expect(page.getByTestId('board-inprogress').getByText('task 1')).toBeVisible();
   });
@@ -111,7 +111,7 @@ test.describe('Kanban Board', () => {
   test('should move a task back', async ({page}) =>{
     const task = page.getByText('task 4');
     await task.click();
-    await page.getByRole('button', {name: /move-back/i }).click();
+    await page.getByRole('button', {name: /Move-back/i }).click();
 
     await expect(page.getByTestId('board-todo').getByText('task 4')).toBeVisible();
   });
@@ -146,26 +146,40 @@ test.describe('Kanban Board', () => {
 
   // Test 8. Move Back from To-Do should show alert
   test('should show alert when moving back from To-Do', async ({ page }) => {
-    page.on('dialog', async dialog => {
-      expect(dialog.message()).toBe('Cannot move back from To Do');
-      await dialog.dismiss();
-    });
+    // ----------- For displaying alert message-----------
+    // page.on('dialog', async dialog => {
+    //   expect(dialog.message()).toBe('Cannot move back from To Do');
+    //   await dialog.dismiss();
+    // });
 
-    const task = page.getByText('task 0'); // first task in To Do
+    // const task = page.getByText('task 0'); // first task in To Do
+    // await task.click();
+    // await page.getByRole('button', { name: /Move-back/i }).click();
+
+    // ----------- For verifying  back button disable -----------
+    const task = page.getByText('task 0');
     await task.click();
-    await page.getByRole('button', { name: /Move-back/i }).click();
+
+    const moveBackBtn = page.getByRole('button', {name: /Move-back/i});
+    await expect(moveBackBtn).toBeDisabled();
   });
 
   // Test 9. Move Forward from Done should show alert
   test('should show alert when moving forward from Done', async ({ page }) => {
-    page.on('dialog', async dialog => {
-      expect(dialog.message()).toBe('Cannot move forward from Done');
-      await dialog.dismiss();
-    });
+    // ----------- For displaying alert message-----------
+    // page.on('dialog', async dialog => {
+    //   expect(dialog.message()).toBe('Cannot move forward from Done');
+    //   await dialog.dismiss();
+    // });
 
+    // const task = page.getByText('task 9'); // last task in Done
+    // await task.click();
+    // await page.getByRole('button', { name: /Move-forward/i }).click();
+     // ----------- For verifying  forward button disable -----------
     const task = page.getByText('task 9'); // last task in Done
     await task.click();
-    await page.getByRole('button', { name: /Move-forward/i }).click();
+    const forwardBtn =  page.getByRole('button', { name: /Move-forward/i });
+    await expect(forwardBtn).toBeDisabled();
   });
 
   // Test 10. Clicking the input should clear selected task name and show placeholder
@@ -187,5 +201,40 @@ test.describe('Kanban Board', () => {
     // The placeholder should still be visible
     await expect(page.getByPlaceholder('Enter task title...')).toBeVisible();
   });
+
+  // Test 11. Should toggle between dark and light mode manually
+  test('should toogle between dark and light mode and persist setting', async ({page}) => {
+
+    const app = page.locator('.app');
+    await page.waitForTimeout(500); // give CSS time to apply
+    const themeAttr = await page.evaluate(() => document.body.getAttribute('data-theme'));
+    console.log('Current Theme:', themeAttr);
+
+    await page.goto('http://localhost:3000/');
+
+    const themeToggle = page.getByRole('button', {name: /Toggle-theme/i});
+    await expect(themeToggle).toBeVisible();
+
+    const initialLabel = await themeToggle.textContent();
+
+    const initialBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    console.log(initialBg,'------ 1');
+    
+    await themeToggle.click();
+    await page.waitForTimeout(500);
+
+    const newBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    console.log(initialBg,'------ 1 ', newBg,'------ 2 ');
+    expect(newBg).not.toBe(initialBg);
+    
+    await page.reload();
+
+    await page.waitForTimeout(500);
+
+    const persistBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    console.log(initialBg,'------1 ', newBg, '------- 2',persistBg);
+    expect(persistBg).toBe(newBg);
+  });
+
 });
 

@@ -1,4 +1,4 @@
-.App {
+/* .App {
   text-align: center;
   font-family: Arial, sans-serif;
   background-color: #fafafa;
@@ -85,10 +85,266 @@ button:hover {
   background-color: #f0f8ff;
 }
 
-/* ✅ Highlight selected task */
+// ✅ Highlight selected task 
 .task.selected {
   border: 2px solid #007bff;
   background-color: #e7f1ff;
   box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
   transform: scale(1.02);
+} */
+
+/* ========== LIGHT MODE (default) ======09 September 25 ==== */
+
+.app {
+  text-align: center;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.controls input {
+  padding: 8px 10px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  width: 220px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+  color: #333;
+}
+
+.controls input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+.controls button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.controls button:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.controls button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Board layout */
+.board-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.board {
+  flex: 1;
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  min-width: 230px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.board h2 {
+  font-size: 1.1rem;
+  color: #444;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+/* Tasks */
+.task {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  border-radius: 6px;
+  text-align: left;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  color: #333;
+}
+
+.task:hover {
+  background-color: #e9ecef;
+}
+
+.task.selected {
+  border: 2px solid #007bff;
+  background-color: #e3f2fd;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+}
+/* ========== THEME OVERRIDE ========== */
+body[data-theme="light"] {
+  background-color: #f4f6f8 !important;
+  color: #333 !important;
+}
+
+body[data-theme="light"] .app {
+  background-color: #f4f6f8 !important;
+  color: #333 !important;
+}
+
+/* ========== DARK MODE (manual) ========== */
+body[data-theme="dark"] {
+  background-color: #121212 !important;
+  color: #e2e2e2 !important;
+}
+
+body[data-theme="dark"] .app {
+  background-color: #121212 !important;
+  color: #e2e2e2 !important;
+}
+
+body[data-theme="dark"] h1 {
+  color: #e2e2e2;
+}
+
+body[data-theme="dark"] .controls input {
+  background-color: #808080;
+  color: #e2e2e2;
+  border-color: #333;
+}
+
+body[data-theme="dark"] .controls ::placeholder {
+  color: #e2e2e2;
+}
+
+body[data-theme="dark"] .controls input:focus {
+  border-color: #3399ff;
+  box-shadow: 0 0 6px rgba(51, 153, 255, 0.5);
+}
+
+body[data-theme="dark"] .controls button {
+  background-color: #3399ff;
+  color: #fff;
+}
+
+body[data-theme="dark"] .controls button:hover:not(:disabled) {
+  background-color: #1a73e8;
+}
+
+body[data-theme="dark"] .controls button:disabled {
+  background-color: #444;
+}
+
+body[data-theme="dark"] .board {
+  background-color: #444444;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+body[data-theme="dark"] .board h2 {
+  color: #ddd;
+  border-bottom-color: #3399ff;
+}
+
+body[data-theme="dark"] .task {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: #e2e2e2;
+}
+
+body[data-theme="dark"] .task:hover {
+  background-color: #333;
+}
+
+body[data-theme="dark"] .task.selected {
+  border: 2px solid #3399ff;
+  background-color: #1b2838;
+  box-shadow: 0 0 6px rgba(51, 153, 255, 0.5);
+}
+
+/* ========== DARK MODE ========== */
+/* @media (prefers-color-scheme: dark) {
+  .app {
+    background-color: #121212;
+    color: #e2e2e2;
+  }
+
+  h1 {
+    color: #e2e2e2;
+  }
+
+  .controls input {
+    background-color: #1e1e1e;
+    color: #e2e2e2;
+    border-color: #333;
+  }
+
+  .controls input:focus {
+    border-color: #3399ff;
+    box-shadow: 0 0 6px rgba(51, 153, 255, 0.5);
+  }
+
+  .controls button {
+    background-color: #3399ff;
+    color: #fff;
+  }
+
+  .controls button:hover:not(:disabled) {
+    background-color: #1a73e8;
+  }
+
+  .controls button:disabled {
+    background-color: #444;
+  }
+
+  .board {
+    background-color: #1e1e1e;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+  }
+
+  .board h2 {
+    color: #ddd;
+    border-bottom-color: #3399ff;
+  }
+
+  .task {
+    background-color: #2a2a2a;
+    border-color: #444;
+    color: #e2e2e2;
+  }
+
+  .task:hover {
+    background-color: #333;
+  }
+
+  .task.selected {
+    border: 2px solid #3399ff;
+    background-color: #1b2838;
+    box-shadow: 0 0 6px rgba(51, 153, 255, 0.5);
+  }
+} */
+
+
